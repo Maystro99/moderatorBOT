@@ -32,4 +32,12 @@ function load() {
   };
 }
 
-module.exports = { load };
+/** Role IDs (comma-separated MOD_ROLE_IDS) allowed to use moderation commands. */
+function modRoleIds() {
+  return (process.env.MOD_ROLE_IDS ?? '')
+    .split(',')
+    .map((id) => id.trim())
+    .filter(Boolean);
+}
+
+module.exports = { load, modRoleIds };

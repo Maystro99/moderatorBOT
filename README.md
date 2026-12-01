@@ -14,6 +14,20 @@ A private Discord bot for friends, built with **Node.js 22**, **discord.js v14**
 | `/8ball <question>` | Ask the magic 8-ball |
 | `/poll <question> [options]` | Reaction poll (up to 5 options, or yes/no) |
 | `/roll [NdS]` | Roll dice, e.g. `2d6` |
+| `/ban <user> [reason] [delete_days]` | Ban a user (mods only) |
+| `/unban <user_id>` | Unban a user (mods only) |
+| `/kick <user> [reason]` | Kick a member (mods only) |
+| `/timeout <user> <minutes>` | Timeout a member, 0 removes (mods only) |
+| `/purge <amount>` | Bulk delete messages (mods only) |
+
+### Moderation permissions
+
+Moderation commands only work for members who have one of the roles listed in
+`MOD_ROLE_IDS` (comma-separated role IDs in `.env` / your host's variables), or
+who are administrators. They also respect role hierarchy: you can't act on
+someone with an equal or higher role, and the bot's role must be above the
+target's role. The bot needs the Ban/Kick/Moderate Members and Manage Messages
+permissions.
 
 ## Project structure
 

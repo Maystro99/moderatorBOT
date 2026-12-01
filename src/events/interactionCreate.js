@@ -2,6 +2,7 @@
 
 const { Events, MessageFlags, PermissionsBitField } = require('discord.js');
 const logger = require('../utils/logger');
+const { modRoleIds } = require('../config');
 
 const cooldowns = new Map(); // "command:userId" -> expiry timestamp
 
@@ -13,6 +14,18 @@ function names(perms) {
 function validate(interaction, command) {
   if (command.guildOnly && !interaction.inGuild()) {
     return 'This command can only be used inside a server.';
+  }
+  if (command.modOnly) {
+    if (!interaction.inGuild()) return 'This command can only be used inside a server.';
+    const allowed = modRoleIds();
+    const isAdmin = interaction.memberPermissions?.has(PermissionsBitField.Flags.Administrator);
+    const roles = interaction.member?.roles;
+    const hasRole = allowed.some((id) => (Array.isArray(roles) ? roles.includes(id) : roles?.cache?.has(id)));
+    if (!isAdmin && !hasRole) {
+      return allowed.length
+        ? 'You need a moderator role to use this command.'
+        : 'No moderator roles are configured (set MOD_ROLE_IDS). Only administrators can use this.';
+    }
   }
   if (command.userPermissions?.length && interaction.inGuild()) {
     if (!interaction.memberPermissions?.has(command.userPermissions)) {
