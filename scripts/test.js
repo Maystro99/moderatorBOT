@@ -7,7 +7,7 @@ const { loadCommands } = require('../src/handlers/commandHandler');
 const { walk } = require('../src/utils/loader');
 
 const commands = loadCommands();
-for (const name of ['ping', 'help', 'userinfo', 'serverinfo', 'avatar', '8ball', 'poll', 'roll', 'ban', 'unban', 'kick', 'timeout', 'purge', 'role', 'channel']) {
+for (const name of ['ping', 'help', 'userinfo', 'serverinfo', 'avatar', '8ball', 'poll', 'roll', 'ban', 'unban', 'kick', 'timeout', 'purge', 'role', 'channel', 'voice']) {
   assert.ok(commands.has(name), `command missing: ${name}`);
 }
 for (const cmd of commands.values()) {
@@ -15,6 +15,21 @@ for (const cmd of commands.values()) {
   assert.ok(json.description && json.description.length <= 100, `bad description: ${json.name}`);
   assert.equal(typeof cmd.execute, 'function');
 }
+
+// Voice buffer: mix two speakers, render a clip.
+const { VoiceBuffer } = require('../src/utils/voiceBuffer');
+const buf = new VoiceBuffer(10);
+const frame = Buffer.alloc(960 * 4);
+for (let i = 0; i < 960; i++) { frame.writeInt16LE(1000, i * 4); frame.writeInt16LE(1000, i * 4 + 2); }
+buf.addPcm('a', frame);
+buf.addPcm('b', frame);
+const clip = buf.toWav(2);
+assert.equal(clip.hasAudio, true);
+assert.equal(clip.wav.length, 44 + 2 * 24000 * 2);
+assert.equal(clip.wav.toString('ascii', 0, 4), 'RIFF');
+assert.equal(new VoiceBuffer(10).toWav(1).hasAudio, false);
+const mixed = [...buf.slots.values()][0][0];
+assert.equal(mixed, 2000, 'two speakers should be summed');
 
 const events = walk(path.join(__dirname, '..', 'src', 'events'));
 for (const file of events) {

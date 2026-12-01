@@ -24,6 +24,7 @@ A private Discord bot for friends, built with **Node.js 22**, **discord.js v14**
 | `/channel create <name> [type] [role] [role2] [role3] [category]` | Create a channel, private to the given roles if any (mods only) |
 | `/channel delete <channel>` | Delete a channel (mods only) |
 | `/channel lock|unlock [channel]` | Block or allow @everyone from sending messages (mods only) |
+| `/voice join [channel]` / `/voice save <seconds>` / `/voice leave` | Keep a rolling in-memory buffer of a voice channel and save the last N seconds as a WAV to #saved-voice (mods only) |
 
 ### Moderation permissions
 
@@ -34,6 +35,14 @@ server owner. Having Discord's Administrator permission is not enough. They also
 someone with an equal or higher role, and the bot's role must be above the
 target's role. The bot needs the Ban/Kick/Moderate Members and Manage Messages
 permissions.
+
+### Voice clips
+
+`/voice join` makes the bot join a voice channel (visibly) and post a notice there that audio is being buffered.
+It keeps only the last 5 minutes **in memory**; nothing is stored until a moderator runs `/voice save <seconds>`,
+which posts a WAV clip to the text channel named **saved-voice** (created privately if missing). `/voice leave`
+discards the buffer. The bot needs View Channel, Connect and Attach Files. Clips are mono 24 kHz and are
+shortened automatically to fit the server's upload limit.
 
 ## Project structure
 
