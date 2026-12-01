@@ -19,6 +19,11 @@ A private Discord bot for friends, built with **Node.js 22**, **discord.js v14**
 | `/kick <user> [reason]` | Kick a member (mods only) |
 | `/timeout <user> <minutes>` | Timeout a member, 0 removes (mods only) |
 | `/purge <amount>` | Bulk delete messages (mods only) |
+| `/role add|remove <user> <role>` | Give or remove a role (mods only) |
+| `/role create <name> [color]` / `/role delete <role>` | Create or delete a role (mods only) |
+| `/channel create <name> [type] [role] [role2] [role3] [category]` | Create a channel, private to the given roles if any (mods only) |
+| `/channel delete <channel>` | Delete a channel (mods only) |
+| `/channel lock|unlock [channel]` | Block or allow @everyone from sending messages (mods only) |
 
 ### Moderation permissions
 

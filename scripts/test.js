@@ -7,7 +7,7 @@ const { loadCommands } = require('../src/handlers/commandHandler');
 const { walk } = require('../src/utils/loader');
 
 const commands = loadCommands();
-for (const name of ['ping', 'help', 'userinfo', 'serverinfo', 'avatar', '8ball', 'poll', 'roll', 'ban', 'unban', 'kick', 'timeout', 'purge']) {
+for (const name of ['ping', 'help', 'userinfo', 'serverinfo', 'avatar', '8ball', 'poll', 'roll', 'ban', 'unban', 'kick', 'timeout', 'purge', 'role', 'channel']) {
   assert.ok(commands.has(name), `command missing: ${name}`);
 }
 for (const cmd of commands.values()) {
