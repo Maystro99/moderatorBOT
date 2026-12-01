@@ -10,7 +10,6 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName('role')
     .setDescription('Manage roles.')
-    .setDefaultMemberPermissions(PermissionFlagsBits.ManageRoles)
     .addSubcommand((s) =>
       s
         .setName('add')

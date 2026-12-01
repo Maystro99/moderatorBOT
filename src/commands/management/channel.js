@@ -20,7 +20,6 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName('channel')
     .setDescription('Manage channels.')
-    .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels)
     .addSubcommand((s) =>
       s
         .setName('create')

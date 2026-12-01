@@ -7,7 +7,6 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName('timeout')
     .setDescription('Timeout (mute) a member, or remove a timeout with 0 minutes.')
-    .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers)
     .addUserOption((o) => o.setName('user').setDescription('Member.').setRequired(true))
     .addIntegerOption((o) =>
       o.setName('minutes').setDescription('Duration in minutes (0 removes, max 40320 = 28 days).').setRequired(true).setMinValue(0).setMaxValue(40320),

@@ -7,7 +7,6 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName('ban')
     .setDescription('Ban a user from the server.')
-    .setDefaultMemberPermissions(PermissionFlagsBits.BanMembers)
     .addUserOption((o) => o.setName('user').setDescription('User to ban.').setRequired(true))
     .addStringOption((o) => o.setName('reason').setDescription('Reason.').setMaxLength(400))
     .addIntegerOption((o) =>

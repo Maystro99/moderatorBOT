@@ -6,7 +6,6 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName('unban')
     .setDescription('Unban a user by ID.')
-    .setDefaultMemberPermissions(PermissionFlagsBits.BanMembers)
     .addStringOption((o) => o.setName('user_id').setDescription('ID of the banned user.').setRequired(true))
     .addStringOption((o) => o.setName('reason').setDescription('Reason.').setMaxLength(400)),
   guildOnly: true,

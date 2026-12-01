@@ -6,7 +6,6 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName('purge')
     .setDescription('Delete recent messages in this channel.')
-    .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
     .addIntegerOption((o) =>
       o.setName('amount').setDescription('Number of messages (1-100).').setRequired(true).setMinValue(1).setMaxValue(100),
     ),

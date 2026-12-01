@@ -27,9 +27,10 @@ A private Discord bot for friends, built with **Node.js 22**, **discord.js v14**
 
 ### Moderation permissions
 
-Moderation commands only work for members who have one of the roles listed in
-`MOD_ROLE_IDS` (comma-separated role IDs in `.env` / your host's variables), or
-who are administrators. They also respect role hierarchy: you can't act on
+Moderation and management commands (`/ban`, `/kick`, `/role`, `/channel`, ...) only
+work for members who have one of the roles listed in `MOD_ROLE_IDS`
+(comma-separated role IDs in `.env` / your host's variables), or who are the
+server owner. Having Discord's Administrator permission is not enough. They also respect role hierarchy: you can't act on
 someone with an equal or higher role, and the bot's role must be above the
 target's role. The bot needs the Ban/Kick/Moderate Members and Manage Messages
 permissions.

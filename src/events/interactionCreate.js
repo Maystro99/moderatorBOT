@@ -18,13 +18,13 @@ function validate(interaction, command) {
   if (command.modOnly) {
     if (!interaction.inGuild()) return 'This command can only be used inside a server.';
     const allowed = modRoleIds();
-    const isAdmin = interaction.memberPermissions?.has(PermissionsBitField.Flags.Administrator);
+    const isServerOwner = interaction.user.id === interaction.guild?.ownerId;
     const roles = interaction.member?.roles;
     const hasRole = allowed.some((id) => (Array.isArray(roles) ? roles.includes(id) : roles?.cache?.has(id)));
-    if (!isAdmin && !hasRole) {
+    if (!isServerOwner && !hasRole) {
       return allowed.length
         ? 'You need a moderator role to use this command.'
-        : 'No moderator roles are configured (set MOD_ROLE_IDS). Only administrators can use this.';
+        : 'No moderator roles are configured (set MOD_ROLE_IDS). Only the server owner can use this.';
     }
   }
   if (command.userPermissions?.length && interaction.inGuild()) {
