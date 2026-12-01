@@ -11,6 +11,9 @@ A private Discord bot for friends, built with **Node.js 22**, **discord.js v14**
 | `/userinfo [user]` | Info about a user |
 | `/serverinfo` | Info about the current server |
 | `/avatar [user]` | Show a user's avatar |
+| `/8ball <question>` | Ask the magic 8-ball |
+| `/poll <question> [options]` | Reaction poll (up to 5 options, or yes/no) |
+| `/roll [NdS]` | Roll dice, e.g. `2d6` |
 
 ## Project structure
 
