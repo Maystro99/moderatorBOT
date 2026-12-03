@@ -31,6 +31,14 @@ assert.equal(new VoiceBuffer(10).toWav(1).hasAudio, false);
 const mixed = [...buf.slots.values()][0][0];
 assert.equal(mixed, 2000, 'two speakers should be summed');
 
+// Save vote: strictly more than half.
+const { votesNeeded, tally } = require('../src/utils/vote');
+assert.deepEqual([1, 2, 5, 6].map(votesNeeded), [1, 2, 3, 4]);
+assert.equal(tally(6, 3, 0), 'pending');
+assert.equal(tally(6, 4, 0), 'passed');
+assert.equal(tally(6, 0, 2), 'pending');
+assert.equal(tally(6, 0, 3), 'failed');
+
 const events = walk(path.join(__dirname, '..', 'src', 'events'));
 for (const file of events) {
   const e = require(file);

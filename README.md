@@ -24,7 +24,7 @@ A private Discord bot for friends, built with **Node.js 22**, **discord.js v14**
 | `/channel create <name> [type] [role] [role2] [role3] [category]` | Create a channel, private to the given roles if any (mods only) |
 | `/channel delete <channel>` | Delete a channel (mods only) |
 | `/channel lock|unlock [channel]` | Block or allow @everyone from sending messages (mods only) |
-| `/voice join [channel]` / `/voice save <seconds>` / `/voice leave` | Keep a rolling in-memory buffer of a voice channel and save the last N seconds as a WAV to #saved-voice (mods only) |
+| `/voice join [channel]` / `/voice save <seconds>` / `/voice leave` | Keep a rolling in-memory buffer of a voice channel and save the last N seconds as a WAV to #saved-voice (anyone; saving needs a vote) |
 
 ### Moderation permissions
 
@@ -39,10 +39,16 @@ permissions.
 ### Voice clips
 
 `/voice join` makes the bot join a voice channel (visibly) and post a notice there that audio is being buffered.
-It keeps only the last 5 minutes **in memory**; nothing is stored until a moderator runs `/voice save <seconds>`,
-which posts a WAV clip to the text channel named **saved-voice** (created privately if missing). `/voice leave`
-discards the buffer. The bot needs View Channel, Connect and Attach Files. Clips are mono 24 kHz and are
-shortened automatically to fit the server's upload limit.
+It keeps only the last 5 minutes **in memory**; nothing is stored until a clip is saved.
+
+Anyone can use `/voice`. `/voice save <seconds>` opens a 60 second vote for the people in the voice channel,
+and the clip is saved only if **more than half** of them vote yes (4 of 6, 3 of 5). People who do not vote count
+against. The server owner saves without a vote. Members other than the owner can only use `join` and `leave`
+for the voice channel they are in. If the bot is moved or disconnected, the buffer is discarded.
+
+Clips are posted as a WAV to the text channel named **saved-voice** (created private to mod roles if missing).
+They are mono 24 kHz and shortened automatically to fit the server's upload limit. The bot needs View Channel,
+Connect and Attach Files, plus Manage Channels to create that channel.
 
 ## Project structure
 
