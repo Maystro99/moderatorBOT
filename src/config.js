@@ -40,4 +40,9 @@ function modRoleIds() {
     .filter(Boolean);
 }
 
-module.exports = { load, modRoleIds };
+/** Optional channel for welcome messages (default: the server's system messages channel). */
+function welcomeChannelId() {
+  return process.env.WELCOME_CHANNEL_ID?.trim() || null;
+}
+
+module.exports = { load, modRoleIds, welcomeChannelId };

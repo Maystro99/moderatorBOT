@@ -14,8 +14,10 @@ let shuttingDown = false;
 async function main() {
   const cfg = config.load();
 
-  // Guilds is enough for slash commands. Add more intents here as features grow.
-  client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates] });
+  // GuildMembers is privileged: enable "Server Members Intent" in the Developer Portal.
+  client = new Client({
+    intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates, GatewayIntentBits.GuildMembers],
+  });
   client.commands = loadCommands();
   loadEvents(client);
   logger.info(`Loaded ${client.commands.size} command(s).`);

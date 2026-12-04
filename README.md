@@ -26,6 +26,11 @@ A private Discord bot for friends, built with **Node.js 22**, **discord.js v14**
 | `/channel lock|unlock [channel]` | Block or allow @everyone from sending messages (mods only) |
 | `/voice join [channel]` / `/voice save <seconds>` / `/voice leave` | Keep a rolling in-memory buffer of a voice channel and save the last N seconds as a WAV to #saved-voice (anyone; saving needs a vote) |
 
+### Welcome message
+
+The bot says hello when a new member joins (bots are ignored). It posts in `WELCOME_CHANNEL_ID` if set,
+otherwise in the server's system messages channel, and needs View Channel and Send Messages there.
+
 ### Moderation permissions
 
 Moderation and management commands (`/ban`, `/kick`, `/role`, `/channel`, ...) only
@@ -89,7 +94,7 @@ It is registered automatically on the next start and shows up in `/help`. Events
 
 ## Setup
 
-1. Create an app at the [Discord Developer Portal](https://discord.com/developers/applications), add a **Bot**, and copy the token.
+1. Create an app at the [Discord Developer Portal](https://discord.com/developers/applications), add a **Bot**, and copy the token. On the same **Bot** page, enable **Server Members Intent** (the bot cannot log in without it).
 2. Invite the bot: **OAuth2 > URL Generator**, scopes `bot` and `applications.commands`, then open the generated URL.
 3. Locally:
    ```bash
@@ -106,6 +111,7 @@ It is registered automatically on the next start and shows up in `/help`. Events
 | `DISCORD_TOKEN` | yes | Bot token |
 | `CLIENT_ID` | no | Application ID (derived from the token if omitted) |
 | `GUILD_ID` | no | Register commands to one server instantly instead of globally (global can take up to ~1 hour) |
+| `WELCOME_CHANNEL_ID` | no | Channel for welcome messages (default: system messages channel) |
 | `LOG_LEVEL` | no | `debug`, `info`, `warn`, `error` |
 | `PORT` | no | If the host assigns a port, a tiny health endpoint (`/`) starts on it |
 
